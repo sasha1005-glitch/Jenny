@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>樂齡意外與骨折保障規劃｜SUPA 互動試算</title>
+  <!-- 引入 Google Fonts: Plus Jakarta Sans & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#0068B7',
+            brandBlueDark: '#004E8C',
+            brandGold: '#F0B323',
+            brandGreen: '#78B833',
+            brandGreenText: '#3F6212',
+            brandSurface: '#F8FAFC',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"PingFang TC"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"PingFang TC"', '"Microsoft JhengHei"', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 針對 55～80 歲長輩的適老化基礎字級與高對比設定 */
+    html {
+      font-size: 18px;
+      transition: font-size 0.2s ease;
+    }
+    html.font-xlarge {
+      font-size: 21px;
+    }
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      line-height: 1.7;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-num {
+      font-family: "Plus Jakarta Sans", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    /* 大觸控面積滑桿，方便長輩手指拖曳 */
+    input[type="range"].senior-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: #CBD5E1;
+      outline: none;
+    }
+    input[type="range"].senior-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0068B7;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 104, 183, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].senior-slider::-moz-range-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0068B7;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 104, 183, 0.45);
+      cursor: pointer;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0068B7] selection:text-white overflow-hidden">
+
+  <!-- 0. 適老化「客戶專屬密碼鎖」全螢幕遮罩 -->
+  <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#0068B7] to-[#004E8C] flex items-center justify-center p-4 sm:p-6 overflow-y-auto transition-opacity duration-300">
+    <div id="lock-card" class="w-full max-w-md bg-white rounded-3xl border-t-8 border-[#F0B323] shadow-2xl p-6 sm:p-8 text-center my-auto">
+      <!-- 中性三色幾何防護盾標誌 -->
+      <div class="flex justify-center mb-4">
+        <svg class="w-16 h-16" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#0068B7" />
+          <path d="M20 8L30 12.5V20.5C30 26.8 25.7 31.8 20 33.5C14.3 31.8 10 26.8 10 20.5V12.5L20 8Z" fill="#FFFFFF" />
+          <path d="M15.5 20.5L18.5 23.5L25 17" stroke="#78B833" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="29" cy="11" r="4" fill="#F0B323" />
+        </svg>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-[#004E8C] text-xs font-extrabold mb-2">
+        客戶專屬互動試算空間
+      </span>
+      <h1 id="lock-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-snug">
+        樂齡意外與骨折保障規劃
+      </h1>
+      <p class="text-base font-extrabold text-[#0068B7] mt-1">
+        長享平安終身傷害保險 (SUPA)
+      </p>
+
+      <div class="mt-6 text-left">
+        <label for="passcode-input" class="block text-base font-extrabold text-[#0F172A] mb-2">
+          請輸入專屬解鎖密碼（6 位數字）：
+        </label>
+        <div class="relative flex items-center">
+          <input
+            type="password"
+            id="passcode-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="12"
+            autocomplete="off"
+            placeholder="請輸入密碼"
+            onkeydown="handlePasscodeKey(event)"
+            class="w-full min-h-[58px] pl-4 pr-24 py-3 rounded-2xl border-2 border-slate-300 focus:border-[#0068B7] focus:outline-none font-num text-2xl font-extrabold tracking-widest text-center text-[#0F172A] bg-[#F8FAFC]"
+          />
+          <button
+            type="button"
+            id="toggle-pass-vis"
+            onclick="togglePasscodeVisibility()"
+            class="absolute right-2 min-h-[44px] px-3 rounded-xl bg-white border border-slate-300 hover:border-[#0068B7] text-xs font-extrabold text-[#004E8C] transition active:scale-95"
+          >
+            顯示密碼
+          </button>
+        </div>
+
+        <!-- 錯誤提示訊息 -->
+        <p id="passcode-error" role="alert" class="hidden mt-3 p-3 rounded-xl bg-red-50 border border-red-300 text-sm font-extrabold text-red-700 leading-relaxed">
+          密碼不正確，請重新輸入或聯繫顧問游鳳秋確認
+        </p>
+
+        <button
+          type="button"
+          onclick="verifyPasscode()"
+          class="mt-5 w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-[#0068B7] hover:bg-[#004E8C] text-white text-lg font-extrabold shadow-md flex items-center justify-center gap-2 transition active:scale-95"
+        >
+          <span>🔓</span>
+          <span>立即解鎖查看試算</span>
+        </button>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 text-center">
+        <div class="text-sm sm:text-base font-extrabold text-[#0F172A]">
+          專屬保險規劃顧問：<span class="text-[#0068B7]">游鳳秋</span>
+        </div>
+        <p class="text-xs text-slate-600 mt-1">
+          為保護您的專屬試算資料，請輸入密碼後進入瀏覽
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. 置頂大觸控導覽列（支援手機與平板 iPad） -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+      <!-- 第一列（手機版置頂 / 平板版左側）：標題 + 一鍵放大字體按鈕 -->
+      <div class="flex items-center justify-between gap-2">
+        <a href="#top" class="flex items-center gap-2.5">
+          <!-- 中性三色幾何防護盾標誌 -->
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#0068B7" />
+            <path d="M20 8L30 12.5V20.5C30 26.8 25.7 31.8 20 33.5C14.3 31.8 10 26.8 10 20.5V12.5L20 8Z" fill="#FFFFFF" />
+            <path d="M15.5 20.5L18.5 23.5L25 17" stroke="#78B833" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="29" cy="11" r="4" fill="#F0B323" />
+          </svg>
+          <div>
+            <span class="font-display font-extrabold text-base sm:text-lg text-[#0F172A] leading-tight block">
+              樂齡意外與骨折保障規劃
+            </span>
+            <span class="text-xs font-bold text-[#0068B7] block">長享平安終身傷害保險 (SUPA)</span>
+          </div>
+        </a>
+        <!-- 字體大小一鍵切換按鈕（高度 >= 48px） -->
+        <button type="button" id="font-toggle-btn" onclick="toggleFontSize()" class="min-h-[48px] px-3.5 py-2 rounded-2xl border-2 border-[#0068B7] bg-blue-50 hover:bg-blue-100 text-[#004E8C] text-sm font-extrabold flex items-center gap-1.5 shrink-0 transition active:scale-95">
+          <span class="text-base">🔍</span>
+          <span id="font-toggle-label">放大字體</span>
+        </button>
+      </div>
+
+      <!-- 第二列（手機版可滑動大膠囊按鈕 / 平板版右側導覽） -->
+      <nav aria-label="頁面快速跳轉" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
+        <a href="#calculator" class="min-h-[48px] px-4 py-2 rounded-full bg-[#0068B7] hover:bg-[#004E8C] text-white text-sm font-bold flex items-center justify-center whitespace-nowrap shadow-sm transition">
+          試算保費
+        </a>
+        <a href="#scenario-sim" class="min-h-[48px] px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F172A] text-sm font-bold flex items-center justify-center whitespace-nowrap transition">
+          理賠試算
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Hero 主視覺區（一句話看懂為什麼 55 歲後需要這張） -->
+  <section id="top" class="bg-gradient-to-br from-[#0068B7] to-[#004E8C] text-white pt-8 pb-12 sm:pt-12 sm:pb-14 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 border border-white/30 text-sm font-extrabold mb-4">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#F0B323]"></span>
+        <span>專為 50～80 歲熟齡族設計的終身意外防護</span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-4xl font-extrabold leading-snug tracking-tight mb-8">
+        把 75 歲後的意外斷層補起來，<br class="hidden sm:inline" />
+        <span class="text-[#F0B323]">跌倒骨折、在家休養都有靠山</span>
+      </h1>
+
+      <!-- 4 張白話摘要大卡片（手機單欄 / 平板雙欄或四欄） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white text-[#0F172A] p-5 shadow-md border-b-4 border-[#F0B323]">
+          <div class="text-xs font-extrabold text-[#0068B7] mb-1">① 誰適合保</div>
+          <div class="font-num text-xl font-extrabold text-[#0F172A]">50～80 歲皆可規劃</div>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">最高保額可達 <strong class="text-[#0068B7]">300 萬元</strong>，1～4 級職業通通同費率。</p>
+        </div>
+        <div class="rounded-2xl bg-white text-[#0F172A] p-5 shadow-md border-b-4 border-[#78B833]">
+          <div class="text-xs font-extrabold text-[#3F6212] mb-1">② 醫療保多久</div>
+          <div class="font-num text-xl font-extrabold text-[#0F172A]">意外醫療保到 90 歲</div>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">骨折定額領、住院每日領，<strong class="text-[#3F6212]">沒住院在家休養也按天領</strong>。</p>
+        </div>
+        <div class="rounded-2xl bg-white text-[#0F172A] p-5 shadow-md border-b-4 border-[#0068B7]">
+          <div class="text-xs font-extrabold text-[#0068B7] mb-1">③ 身故與失能</div>
+          <div class="font-num text-xl font-extrabold text-[#0F172A]">一路守護到 100 歲</div>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">意外身故與 1～6 級失能保至 100 歲，嚴重失能<strong class="text-[#0068B7]">後面保費全免</strong>。</p>
+        </div>
+        <div class="rounded-2xl bg-white text-[#0F172A] p-5 shadow-md border-b-4 border-[#F0B323]">
+          <div class="text-xs font-extrabold text-amber-800 mb-1">④ 外出加碼</div>
+          <div class="font-num text-xl font-extrabold text-[#0F172A]">保障提高至 1.5 倍</div>
+          <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">搭公車捷運、走路當行人或遇颱風地震，身故失能領 <strong class="text-amber-800">150%</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- 3. 第一區：保費與保障試算 -->
+    <section id="calculator" class="scroll-mt-28">
+      <div class="mb-5">
+        <span class="inline-block px-3 py-1 rounded-lg bg-blue-100 text-[#004E8C] text-xs font-extrabold mb-2">第一區 · 動動手指算保費</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">保費與保障試算</h2>
+        <p class="text-base text-slate-700 mt-1">點選下方大按鈕，馬上算出每年、每天要準備多少預算，以及能領多少保障。</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+
+          <!-- 左側控制面板（手機全寬 / 平板 7 欄） -->
+          <div class="md:col-span-7 space-y-6">
+            <!-- 步驟 1：性別選擇 -->
+            <div>
+              <label class="block text-base font-extrabold text-[#0F172A] mb-2.5">步驟 1：請選擇性別</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="btn-gender-M" onclick="setGender('M')" class="min-h-[54px] py-3 px-4 rounded-2xl text-base font-extrabold border-2 border-[#0068B7] bg-[#0068B7] text-white shadow-sm transition active:scale-95">
+                  👨 男性
+                </button>
+                <button type="button" id="btn-gender-F" onclick="setGender('F')" class="min-h-[54px] py-3 px-4 rounded-2xl text-base font-extrabold border-2 border-slate-300 bg-white text-[#0F172A] hover:border-[#0068B7] transition active:scale-95">
+                  👩 女性
+                </button>
+              </div>
+            </div>
+
+            <!-- 步驟 2：年齡選擇（大加減按鈕 + 快速常用年齡 + 滑桿） -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border-2 border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <label for="age-slider" class="text-base font-extrabold text-[#0F172A]">步驟 2：投保年齡（50～80 歲）</label>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="changeAge(-1)" class="min-h-[48px] px-3.5 rounded-xl bg-white border-2 border-slate-300 hover:border-[#0068B7] text-[#0F172A] text-base font-extrabold active:scale-95 transition">
+                    −1歲
+                  </button>
+                  <div class="min-h-[48px] flex items-center justify-center bg-white border-2 border-[#0068B7] rounded-xl px-4">
+                    <span id="age-display" class="font-num text-2xl font-extrabold text-[#0068B7]">60</span>
+                    <span class="text-base font-extrabold text-[#0F172A] ml-1">歲</span>
+                  </div>
+                  <button type="button" onclick="changeAge(1)" class="min-h-[48px] px-3.5 rounded-xl bg-white border-2 border-slate-300 hover:border-[#0068B7] text-[#0F172A] text-base font-extrabold active:scale-95 transition">
+                    +1歲
+                  </button>
+                </div>
+              </div>
+
+              <!-- 常用年齡快速點選鈕 -->
+              <div class="grid grid-cols-5 gap-2 mb-4">
+                <button type="button" data-quick-age="55" onclick="setAge(55)" class="quick-age-btn min-h-[48px] rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-num font-extrabold text-[#0F172A] hover:border-[#0068B7] transition">55歲</button>
+                <button type="button" data-quick-age="60" onclick="setAge(60)" class="quick-age-btn min-h-[48px] rounded-xl border-2 border-[#0068B7] bg-[#0068B7] text-sm sm:text-base font-num font-extrabold text-white shadow-sm transition">60歲</button>
+                <button type="button" data-quick-age="65" onclick="setAge(65)" class="quick-age-btn min-h-[48px] rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-num font-extrabold text-[#0F172A] hover:border-[#0068B7] transition">65歲</button>
+                <button type="button" data-quick-age="70" onclick="setAge(70)" class="quick-age-btn min-h-[48px] rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-num font-extrabold text-[#0F172A] hover:border-[#0068B7] transition">70歲</button>
+                <button type="button" data-quick-age="75" onclick="setAge(75)" class="quick-age-btn min-h-[48px] rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-num font-extrabold text-[#0F172A] hover:border-[#0068B7] transition">75歲</button>
+              </div>
+
+              <input type="range" id="age-slider" min="50" max="80" value="60" oninput="setAge(this.value)" class="senior-slider" aria-label="調整投保年齡" />
+              <div class="flex justify-between text-xs font-num font-bold text-slate-600 mt-1.5">
+                <span>50 歲</span>
+                <span>65 歲</span>
+                <span>80 歲</span>
+              </div>
+            </div>
+
+            <!-- 步驟 3：繳費年期按鈕 -->
+            <div>
+              <label class="block text-base font-extrabold text-[#0F172A] mb-2">步驟 3：選擇繳費年期</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="btn-term-10" onclick="setTerm(10)" class="min-h-[58px] py-3 px-4 rounded-2xl border-2 border-slate-300 bg-white text-[#0F172A] text-left sm:text-center font-extrabold transition active:scale-95">
+                  <span class="block text-base">10 年期（繳 10 年保終身）</span>
+                  <span class="block text-xs font-bold opacity-85">50～80 歲皆可選</span>
+                </button>
+                <button type="button" id="btn-term-20" onclick="setTerm(20)" class="min-h-[58px] py-3 px-4 rounded-2xl border-2 border-[#0068B7] bg-[#0068B7] text-white text-left sm:text-center font-extrabold shadow-sm transition active:scale-95">
+                  <span class="block text-base">20 年期（每年負擔更輕鬆）</span>
+                  <span class="block text-xs font-bold opacity-90">限 50～70 歲投保</span>
+                </button>
+              </div>
+              <p id="term-hint" class="hidden text-sm font-bold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2 mt-2">
+                ※ 71～80 歲長輩專屬提供「10 年期」投保，已自動為您切換為 10 年期。
+              </p>
+            </div>
+
+            <!-- 步驟 4：保額按鈕（50萬～300萬） -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border-2 border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <label class="text-base font-extrabold text-[#0F172A]">步驟 4：選擇保障額度（50～300 萬）</label>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="changeAmount(-10)" class="min-h-[48px] px-3 rounded-xl bg-white border-2 border-slate-300 hover:border-[#0068B7] text-[#0F172A] text-sm font-extrabold active:scale-95 transition">
+                    −10萬
+                  </button>
+                  <div class="min-h-[48px] flex items-center justify-center bg-white border-2 border-[#0068B7] rounded-xl px-4">
+                    <span id="amount-display" class="font-num text-2xl font-extrabold text-[#0068B7]">100</span>
+                    <span class="text-base font-extrabold text-[#0F172A] ml-1">萬元</span>
+                  </div>
+                  <button type="button" onclick="changeAmount(10)" class="min-h-[48px] px-3 rounded-xl bg-white border-2 border-slate-300 hover:border-[#0068B7] text-[#0F172A] text-sm font-extrabold active:scale-95 transition">
+                    +10萬
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-quick-amt="100" onclick="setAmount(100)" class="quick-amt-btn min-h-[54px] py-2.5 px-2 rounded-2xl border-2 border-[#0068B7] bg-[#0068B7] text-white font-num text-base sm:text-lg font-extrabold shadow-sm transition active:scale-95">
+                  100 萬
+                  <span class="block text-xs font-sans font-bold opacity-90">基礎防護</span>
+                </button>
+                <button type="button" data-quick-amt="200" onclick="setAmount(200)" class="quick-amt-btn min-h-[54px] py-2.5 px-2 rounded-2xl border-2 border-slate-300 bg-white text-[#0F172A] font-num text-base sm:text-lg font-extrabold hover:border-[#0068B7] transition active:scale-95">
+                  200 萬
+                  <span class="block text-xs font-sans font-bold text-slate-600">安心推薦</span>
+                </button>
+                <button type="button" data-quick-amt="300" onclick="setAmount(300)" class="quick-amt-btn min-h-[54px] py-2.5 px-2 rounded-2xl border-2 border-slate-300 bg-white text-[#0F172A] font-num text-base sm:text-lg font-extrabold hover:border-[#0068B7] transition active:scale-95">
+                  300 萬
+                  <span class="block text-xs font-sans font-bold text-slate-600">最高上限</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側試算結果大卡片（手機全寬 / 平板 5 欄） -->
+          <div class="md:col-span-5 bg-gradient-to-b from-blue-50 to-white rounded-3xl border-2 border-[#0068B7] p-5 sm:p-6 shadow-sm">
+            <div class="inline-block px-3.5 py-1 rounded-full bg-[#0068B7] text-white text-xs font-extrabold mb-3" id="summary-badge">
+              60 歲男性 · 20 年期 · 保額 100 萬元
+            </div>
+
+            <div class="space-y-4">
+              <!-- 主打數字：標準年繳保費 -->
+              <div class="p-4 rounded-2xl bg-white border-2 border-[#0068B7] shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold text-[#0068B7]">標準年繳保費</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#004E8C] text-xs font-extrabold">原始費率</span>
+                </div>
+                <div class="font-num text-3xl sm:text-4xl font-extrabold text-[#0068B7] mt-1">
+                  <span id="res-annual">19,500</span> <span class="text-base font-bold text-[#0F172A]">元 / 年</span>
+                </div>
+                <div class="text-sm text-slate-700 mt-1">
+                  平均每月約 <strong id="res-monthly" class="font-num text-[#0F172A]">1,625</strong> 元
+                </div>
+              </div>
+
+              <!-- 平均每日花費 -->
+              <div class="p-4 rounded-2xl bg-[#F0B323]/20 border-2 border-[#F0B323] flex items-center justify-between">
+                <div>
+                  <span class="block text-sm font-extrabold text-[#0F172A]">平均每天只要準備</span>
+                  <span class="block text-xs text-slate-700">比一杯咖啡還輕鬆</span>
+                </div>
+                <div class="font-num text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                  約 <span id="res-daily">53</span> <span class="text-base">元</span>
+                </div>
+              </div>
+
+              <!-- 繳費期間說明 -->
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 text-sm text-slate-700 space-y-1">
+                <div>• 只要繳費 <strong id="res-term-label" class="font-num text-[#0068B7]">20</strong> 年，期滿後終身免再繳保費。</div>
+                <div>• 職業等級 1～4 級皆享相同費率，不會隨年齡漲價。</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 下方 4 大白話理賠額度一覽（內建預設收合的理賠規則明細） -->
+        <div class="mt-8 pt-6 border-t-2 border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+              選用 <span id="preview-amt-title" class="font-num text-[#0068B7] underline">100 萬元</span> 保額，您擁有的 4 大核心保障：
+            </h3>
+            <span class="text-xs font-bold text-slate-600">點擊卡片下方「查看理賠規則 ＋」可展開細節</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 核心保障 1：骨折與休養金 -->
+            <div class="rounded-2xl bg-[#F8FAFC] border-2 border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-sm font-extrabold text-[#0068B7]">① 意外骨折最高領多少（依部位 2%～35%）</div>
+                <div class="font-num text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">
+                  <span id="cov-frac-min">20,000</span> ～ <span id="cov-frac-max">350,000</span> <span class="text-base">元</span>
+                </div>
+                <p class="text-sm text-slate-700 mt-1">開放性骨折最高領 35%，還額外多給 <strong class="text-[#3F6212]">10% 休養金</strong>！</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200">
+                <button type="button" onclick="toggleCardRule('rule-1')" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#0068B7] text-sm font-extrabold text-[#004E8C] flex items-center justify-between transition">
+                  <span>查看理賠規則</span>
+                  <span id="icon-rule-1" class="font-num text-lg font-extrabold text-[#0068B7]">+</span>
+                </button>
+                <div id="body-rule-1" class="hidden mt-3 space-y-2.5">
+                  <div class="rounded-xl bg-lime-50/90 border border-[#78B833] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-[#3F6212] mb-1">✅ 有賠什麼</div>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>依條款「骨折給付表」22 個部位比例定額給付（免收據、診斷書即可申請）。</li>
+                      <li>開放性骨折領 100%；閉鎖性骨折有開刀（見血復位術）領 75%；未開刀領 25%，每次再加給 10% 休養金。</li>
+                    </ul>
+                  </div>
+                  <div class="rounded-xl bg-amber-50/90 border border-[#F0B323] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-amber-900 mb-1">⚠️ 注意事項</div>
+                    <p>同一意外事故同時受有兩處以上骨折時，僅擇較高百分比的一項給付；保障至 90 歲保單年度末。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 核心保障 2：住院日額與在家休養津貼 -->
+            <div class="rounded-2xl bg-[#F8FAFC] border-2 border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-sm font-extrabold text-[#0068B7]">② 住院日額每日多少（保額 0.2%）</div>
+                <div class="font-num text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">
+                  每日 <span id="cov-daily">2,000</span> <span class="text-base">元 / 天</span>
+                </div>
+                <p class="text-sm text-slate-700 mt-1">就算骨折沒住院、在家休養，也能按天領 <strong class="font-num text-[#3F6212]"><span id="cov-home-daily">1,000</span> 元/天</strong> 補貼！</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200">
+                <button type="button" onclick="toggleCardRule('rule-2')" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#0068B7] text-sm font-extrabold text-[#004E8C] flex items-center justify-between transition">
+                  <span>查看理賠規則</span>
+                  <span id="icon-rule-2" class="font-num text-lg font-extrabold text-[#0068B7]">+</span>
+                </button>
+                <div id="body-rule-2" class="hidden mt-3 space-y-2.5">
+                  <div class="rounded-xl bg-lime-50/90 border border-[#78B833] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-[#3F6212] mb-1">✅ 有賠什麼</div>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>一般住院每日領保額 0.2%，入住加護病房或燒燙傷中心每日再加領 0.2%（各最高 90 日）。</li>
+                      <li>骨折未住院或提前出院，剩餘天數（14～60 天依部位）按日額 1/2 折算給付（不完全骨折 1/2、龜裂 1/4）。</li>
+                    </ul>
+                  </div>
+                  <div class="rounded-xl bg-amber-50/90 border border-[#F0B323] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-amber-900 mb-1">⚠️ 注意事項</div>
+                    <p>同一意外事故之住院與未住院合計日數，以該部位骨折別表所定日數為上限；保障至 90 歲保單年度末。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 核心保障 3：特定外出與天災 1.5 倍 ＋ 豁免保費 -->
+            <div class="rounded-2xl bg-[#F8FAFC] border-2 border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-sm font-extrabold text-[#3F6212]">③ 搭車／行人／天災身故失能（1.5 倍）</div>
+                <div class="font-num text-2xl sm:text-3xl font-extrabold text-[#3F6212] mt-1">
+                  最高 <span id="cov-accident">1,500,000</span> <span class="text-base text-[#0F172A]">元</span>
+                </div>
+                <p class="text-sm text-slate-700 mt-1">一般意外身故/1級失能領 <span id="cov-death" class="font-num font-bold">1,000,000</span> 元，特定外出與天災再加 50%。</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200">
+                <button type="button" onclick="toggleCardRule('rule-3')" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#0068B7] text-sm font-extrabold text-[#004E8C] flex items-center justify-between transition">
+                  <span>查看理賠規則</span>
+                  <span id="icon-rule-3" class="font-num text-lg font-extrabold text-[#0068B7]">+</span>
+                </button>
+                <div id="body-rule-3" class="hidden mt-3 space-y-2.5">
+                  <div class="rounded-xl bg-lime-50/90 border border-[#78B833] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-[#3F6212] mb-1">✅ 有賠什麼</div>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>一般意外身故或 1～6 級失能領 50%～100% 保額（1～6 級失能另給 5% 心理關懷金）。</li>
+                      <li>搭乘大眾運輸、走路當行人遭車輛碰撞或遇颱風地震洪水土石流，額外再多給 50%（合計 1.5 倍）；繳費期間 1～6 級失能後續保費全免。</li>
+                    </ul>
+                  </div>
+                  <div class="rounded-xl bg-amber-50/90 border border-[#F0B323] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-amber-900 mb-1">⚠️ 注意事項</div>
+                    <p>意外身故與 1～6 級失能系列保障期間至被保險人保險年齡達 100 歲之保單年度末。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 核心保障 4：意外醫療總額度上限 ＋ 重大創傷/內臟手術 -->
+            <div class="rounded-2xl bg-[#F8FAFC] border-2 border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-sm font-extrabold text-amber-800">④ 意外醫療總額度上限（保至 90 歲）</div>
+                <div class="font-num text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">
+                  累計最高 <span id="cov-med-cap">1,000,000</span> <span class="text-base">元</span>
+                </div>
+                <p class="text-sm text-slate-700 mt-1">含骨折、住院日額、內臟／腦損傷手術與特定交通事故重大創傷。</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200">
+                <button type="button" onclick="toggleCardRule('rule-4')" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#0068B7] text-sm font-extrabold text-[#004E8C] flex items-center justify-between transition">
+                  <span>查看理賠規則</span>
+                  <span id="icon-rule-4" class="font-num text-lg font-extrabold text-[#0068B7]">+</span>
+                </button>
+                <div id="body-rule-4" class="hidden mt-3 space-y-2.5">
+                  <div class="rounded-xl bg-lime-50/90 border border-[#78B833] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-[#3F6212] mb-1">✅ 有賠什麼</div>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>意外導致胸腹內臟或腦損傷並施行切開手術，定額給付「保額 × 15%」。</li>
+                      <li>駕駛或搭乘汽車／陸上公共運輸工具致成附表三重大創傷，定額給付「保額 × 15%」。</li>
+                    </ul>
+                  </div>
+                  <div class="rounded-xl bg-amber-50/90 border border-[#F0B323] p-3 text-sm text-slate-800">
+                    <div class="font-extrabold text-amber-900 mb-1">⚠️ 注意事項</div>
+                    <p>上述所有意外醫療項目（保障至 90 歲保單年度末）累計給付總金額最高以 1 倍「保險金額」為限。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 第二區：長輩常見 4 種生活意外，實際領多少？ -->
+    <section id="scenario-sim" class="scroll-mt-28">
+      <div class="mb-5">
+        <span class="inline-block px-3 py-1 rounded-lg bg-lime-100 text-[#3F6212] text-xs font-extrabold mb-2">第二區 · 生活情境實際算給您看</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A]">長輩常見 4 種生活意外，實際領多少？</h2>
+        <p class="text-base text-slate-700 mt-1">
+          目前依您上方選擇的 <strong id="sim-amt-badge" class="font-num text-[#0068B7] underline">100 萬元</strong> 保額即時計算，點擊各情境即可展開明細：
+        </p>
+      </div>
+
+      <!-- 4 個可點擊展開的手風琴情境卡片（點擊後直接展開在該欄位下方） -->
+      <div class="space-y-4">
+        <!-- 情境 A（修正為預設未展開樣式，避免初次載入閃爍） -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" id="tab-sc-1" onclick="toggleScenario(1)" class="w-full min-h-[64px] p-4 sm:p-5 text-left font-extrabold bg-white text-[#0F172A] hover:bg-slate-50 flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div>
+              <span class="block text-xs text-slate-600">情境 A · 室外滑倒</span>
+              <span class="block text-base sm:text-lg">騎樓跌倒手腕骨折（住院 5 天）</span>
+            </div>
+            <span id="icon-sc-1" class="font-num text-2xl font-extrabold text-[#0068B7] shrink-0">+</span>
+          </button>
+          <div id="body-sc-1" class="hidden p-5 sm:p-7 border-t-2 border-slate-200"></div>
+        </div>
+
+        <!-- 情境 B -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" id="tab-sc-2" onclick="toggleScenario(2)" class="w-full min-h-[64px] p-4 sm:p-5 text-left font-extrabold bg-white text-[#0F172A] hover:bg-slate-50 flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div>
+              <span class="block text-xs text-slate-600">情境 B · 室內滑倒</span>
+              <span class="block text-base sm:text-lg">浴室滑倒大腿骨開刀（住院 10 天）</span>
+            </div>
+            <span id="icon-sc-2" class="font-num text-2xl font-extrabold text-[#0068B7] shrink-0">+</span>
+          </button>
+          <div id="body-sc-2" class="hidden p-5 sm:p-7 border-t-2 border-slate-200"></div>
+        </div>
+
+        <!-- 情境 C：髖關節（大腿骨頸）案例 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" id="tab-sc-3" onclick="toggleScenario(3)" class="w-full min-h-[64px] p-4 sm:p-5 text-left font-extrabold bg-white text-[#0F172A] hover:bg-slate-50 flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div>
+              <span class="block text-xs text-slate-600">情境 C · 居家絆倒</span>
+              <span class="block text-base sm:text-lg">客廳絆倒髖關節骨折開刀（住院 10 天）</span>
+            </div>
+            <span id="icon-sc-3" class="font-num text-2xl font-extrabold text-[#0068B7] shrink-0">+</span>
+          </button>
+          <div id="body-sc-3" class="hidden p-5 sm:p-7 border-t-2 border-slate-200"></div>
+        </div>
+
+        <!-- 情境 D：外出與天災 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+          <button type="button" id="tab-sc-4" onclick="toggleScenario(4)" class="w-full min-h-[64px] p-4 sm:p-5 text-left font-extrabold bg-white text-[#0F172A] hover:bg-slate-50 flex items-center justify-between gap-3 transition active:scale-[0.99]">
+            <div>
+              <span class="block text-xs text-slate-600">情境 D · 外出與天災</span>
+              <span class="block text-base sm:text-lg">搭公車、走路或遇颱風地震（1.5 倍）</span>
+            </div>
+            <span id="icon-sc-4" class="font-num text-2xl font-extrabold text-[#0068B7] shrink-0">+</span>
+          </button>
+          <div id="body-sc-4" class="hidden p-5 sm:p-7 border-t-2 border-slate-200"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾顧問署名（無保險公司名稱、無電話與網址） -->
+  <footer class="bg-white border-t-2 border-slate-200 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <div class="text-lg sm:text-xl font-extrabold text-[#0F172A]">
+            專屬保險規劃顧問：<span class="text-[#0068B7]">游鳳秋</span>
+          </div>
+          <p class="text-base text-slate-700 mt-1">
+            歡迎隨時聯繫為您與家人量身試算，一起把樂齡生活的安全網補齊！
+          </p>
+        </div>
+        <a href="#calculator" class="min-h-[50px] px-6 py-3 rounded-full bg-[#0068B7] hover:bg-[#004E8C] text-white text-base font-extrabold shadow-sm transition shrink-0">
+          ↑ 回到上方重新試算
+        </a>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed mt-4">
+        ※ 溫馨說明：本互動試算網頁旨在協助您以白話方式了解「長享平安終身傷害保險（SUPA）」之保障架構與費率參考，實際給付條件、骨折部位比例表、失能等級認定及除外責任，均以正式保單條款與投保時最新核保規範為準。
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 0. 客戶專屬密碼鎖驗證邏輯 (密碼：511130)
+    // ==========================================
+    const ACCESS_CODE = '511130';
+    const STORAGE_KEY = 'supa_unlocked_yfq_511130';
+
+    function unlockScreen(immediate) {
+      const lockEl = document.getElementById('lock-screen');
+      document.body.classList.remove('overflow-hidden');
+      if (!lockEl) return;
+      if (immediate) {
+        lockEl.style.display = 'none';
+      } else {
+        lockEl.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          lockEl.style.display = 'none';
+        }, 300);
+      }
+    }
+
+    function verifyPasscode() {
+      const inputEl = document.getElementById('passcode-input');
+      const errorEl = document.getElementById('passcode-error');
+      const cardEl = document.getElementById('lock-card');
+      if (!inputEl) return;
+
+      const entered = inputEl.value.trim();
+      if (entered === ACCESS_CODE) {
+        if (errorEl) errorEl.classList.add('hidden');
+        try {
+          sessionStorage.setItem(STORAGE_KEY, '1');
+        } catch (e) {}
+        unlockScreen(false);
+      } else {
+        if (errorEl) errorEl.classList.remove('hidden');
+        if (cardEl) {
+          cardEl.classList.remove('animate-shake');
+          void cardEl.offsetWidth; // 觸發重繪以重新播放晃動動畫
+          cardEl.classList.add('animate-shake');
+        }
+        inputEl.focus();
+      }
+    }
+
+    function handlePasscodeKey(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        verifyPasscode();
+      }
+    }
+
+    function togglePasscodeVisibility() {
+      const inputEl = document.getElementById('passcode-input');
+      const btnEl = document.getElementById('toggle-pass-vis');
+      if (!inputEl || !btnEl) return;
+      if (inputEl.type === 'password') {
+        inputEl.type = 'text';
+        btnEl.textContent = '隱藏密碼';
+      } else {
+        inputEl.type = 'password';
+        btnEl.textContent = '顯示密碼';
+      }
+      inputEl.focus();
+    }
+
+    // 檢查本次工作階段是否已解鎖
+    (function checkInitialLock() {
+      try {
+        if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+          unlockScreen(true);
+        }
+      } catch (e) {}
+    })();
+
+    // ==========================================
+    // 1. 官方年繳費率表 (單位：元 / 每萬元保額)
+    // ==========================================
+    const RATE_TABLE = {
+      10: {
+        // 50～80 歲
+        M: [330, 332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354, 356, 358, 360, 362, 364, 366, 368, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380],
+        F: [435, 440, 445, 450, 455, 460, 464, 468, 472, 476, 480, 482, 484, 486, 488, 490, 492, 494, 496, 498, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510]
+      },
+      20: {
+        // 50～70 歲
+        M: [180, 182, 184, 186, 188, 190, 191, 192, 193, 194, 195, 197, 199, 201, 203, 205, 206, 207, 208, 209, 210],
+        F: [235, 238, 241, 244, 247, 250, 252, 254, 256, 258, 260, 262, 264, 266, 268, 270, 272, 274, 276, 278, 280]
+      }
+    };
+
+    const state = {
+      gender: 'M',
+      age: 60,
+      term: 20,
+      amountWan: 100,
+      openScenarios: { 1: false, 2: false, 3: false, 4: false },
+      isXLargeFont: false
+    };
+
+    function formatCurrency(num) {
+      return Math.round(num).toLocaleString('zh-TW');
+    }
+
+    function toggleFontSize() {
+      state.isXLargeFont = !state.isXLargeFont;
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById('font-toggle-label');
+      if (state.isXLargeFont) {
+        htmlEl.classList.add('font-xlarge');
+        if (labelEl) labelEl.textContent = '標準字體';
+      } else {
+        htmlEl.classList.remove('font-xlarge');
+        if (labelEl) labelEl.textContent = '放大字體';
+      }
+    }
+
+    function setGender(gender) {
+      state.gender = gender;
+      updateCalculatorUI();
+    }
+
+    function setAge(val) {
+      let age = parseInt(val, 10);
+      if (isNaN(age)) age = 60;
+      age = Math.max(50, Math.min(80, age));
+      state.age = age;
+      if (state.age > 70 && state.term === 20) {
+        state.term = 10;
+      }
+      updateCalculatorUI();
+    }
+
+    function changeAge(delta) {
+      setAge(state.age + delta);
+    }
+
+    function setTerm(term) {
+      if (term === 20 && state.age > 70) {
+        state.term = 10;
+      } else {
+        state.term = term;
+      }
+      updateCalculatorUI();
+    }
+
+    function setAmount(wan) {
+      let amt = parseInt(wan, 10);
+      if (isNaN(amt)) amt = 100;
+      amt = Math.max(50, Math.min(300, amt));
+      state.amountWan = amt;
+      updateCalculatorUI();
+      renderScenario();
+    }
+
+    function changeAmount(delta) {
+      setAmount(state.amountWan + delta);
+    }
+
+    function toggleCardRule(id) {
+      const body = document.getElementById(`body-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      if (!body || !icon) return;
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        body.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    function updateCalculatorUI() {
+      // 更新性別按鈕樣式
+      const btnM = document.getElementById('btn-gender-M');
+      const btnF = document.getElementById('btn-gender-F');
+      if (btnM && btnF) {
+        if (state.gender === 'M') {
+          btnM.className = 'min-h-[54px] py-3 px-4 rounded-2xl text-base font-extrabold border-2 border-[#0068B7] bg-[#0068B7] text-white shadow-sm transition active:scale-95';
+          btnF.className = 'min-h-[54px] py-3 px-4 rounded-2xl text-base font-extrabold border-2 border-slate-300 bg-white text-[#0F172A] hover:border-[#0068B7] transition active:scale-95';
+        } else {
+          btnF.className = 'min-h-[54px] py-3 px-4 rounded-2xl text-base font-extrabold border-2 border-[#0068B7] bg-[#0068B7] text-white shadow-sm transition active:scale-95';
+          btnM.className = 'min-h-[54px] py-3 px-4 rounded-2xl text-base font-extrabold border-2 border-slate-300 bg-white text-[#0F172A] hover:border-[#0068B7] transition active:scale-95';
+        }
+      }
+
+      // 更新年齡顯示與快捷鈕
+      const ageDisp = document.getElementById('age-display');
+      const ageSlider = document.getElementById('age-slider');
+      if (ageDisp) ageDisp.textContent = state.age;
+      if (ageSlider) ageSlider.value = state.age;
+
+      document.querySelectorAll('.quick-age-btn').forEach(btn => {
+        const qAge = parseInt(btn.getAttribute('data-quick-age'), 10);
+        if (qAge === state.age) {
+          btn.className = 'quick-age-btn min-h-[48px] rounded-xl border-2 border-[#0068B7] bg-[#0068B7] text-sm sm:text-base font-num font-extrabold text-white shadow-sm transition';
+        } else {
+          btn.className = 'quick-age-btn min-h-[48px] rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-num font-extrabold text-[#0F172A] hover:border-[#0068B7] transition';
+        }
+      });
+
+      // 更新繳費年期按鈕與提示
+      const btn10 = document.getElementById('btn-term-10');
+      const btn20 = document.getElementById('btn-term-20');
+      const termHint = document.getElementById('term-hint');
+      if (btn10 && btn20) {
+        if (state.term === 10) {
+          btn10.className = 'min-h-[58px] py-3 px-4 rounded-2xl border-2 border-[#0068B7] bg-[#0068B7] text-white text-left sm:text-center font-extrabold shadow-sm transition active:scale-95';
+        } else {
+          btn10.className = 'min-h-[58px] py-3 px-4 rounded-2xl border-2 border-slate-300 bg-white text-[#0F172A] text-left sm:text-center font-extrabold transition active:scale-95';
+        }
+
+        if (state.age > 70) {
+          btn20.disabled = true;
+          btn20.className = 'min-h-[58px] py-3 px-4 rounded-2xl border-2 border-slate-200 bg-slate-100 text-slate-400 text-left sm:text-center font-extrabold cursor-not-allowed';
+          if (termHint) termHint.classList.remove('hidden');
+        } else {
+          btn20.disabled = false;
+          if (termHint) termHint.classList.add('hidden');
+          if (state.term === 20) {
+            btn20.className = 'min-h-[58px] py-3 px-4 rounded-2xl border-2 border-[#0068B7] bg-[#0068B7] text-white text-left sm:text-center font-extrabold shadow-sm transition active:scale-95';
+          } else {
+            btn20.className = 'min-h-[58px] py-3 px-4 rounded-2xl border-2 border-slate-300 bg-white text-[#0F172A] text-left sm:text-center font-extrabold transition active:scale-95';
+          }
+        }
+      }
+
+      // 更新保額顯示與快捷鈕
+      const amtDisp = document.getElementById('amount-display');
+      if (amtDisp) amtDisp.textContent = state.amountWan;
+
+      document.querySelectorAll('.quick-amt-btn').forEach(btn => {
+        const qAmt = parseInt(btn.getAttribute('data-quick-amt'), 10);
+        const sub = btn.querySelector('span');
+        if (qAmt === state.amountWan) {
+          btn.className = 'quick-amt-btn min-h-[54px] py-2.5 px-2 rounded-2xl border-2 border-[#0068B7] bg-[#0068B7] text-white font-num text-base sm:text-lg font-extrabold shadow-sm transition active:scale-95';
+          if (sub) sub.className = 'block text-xs font-sans font-bold opacity-90';
+        } else {
+          btn.className = 'quick-amt-btn min-h-[54px] py-2.5 px-2 rounded-2xl border-2 border-slate-300 bg-white text-[#0F172A] font-num text-base sm:text-lg font-extrabold hover:border-[#0068B7] transition active:scale-95';
+          if (sub) sub.className = 'block text-xs font-sans font-bold text-slate-600';
+        }
+      });
+
+      // 查表計算保費
+      const idx = state.age - 50;
+      const unitRate = RATE_TABLE[state.term][state.gender][idx] || 0;
+      const annual = unitRate * state.amountWan;
+      const monthly = Math.round(annual / 12);
+      const daily = Math.round(annual / 365);
+
+      const genderLabel = state.gender === 'M' ? '男性' : '女性';
+      const badgeEl = document.getElementById('summary-badge');
+      if (badgeEl) badgeEl.textContent = `${state.age} 歲${genderLabel} · ${state.term} 年期 · 保額 ${state.amountWan} 萬元`;
+
+      document.getElementById('res-annual').textContent = formatCurrency(annual);
+      document.getElementById('res-monthly').textContent = formatCurrency(monthly);
+      document.getElementById('res-daily').textContent = formatCurrency(daily);
+      document.getElementById('res-term-label').textContent = state.term;
+
+      // 更新 4 大核心保障額度卡片
+      const base = state.amountWan * 10000;
+      document.getElementById('preview-amt-title').textContent = `${state.amountWan} 萬元`;
+      document.getElementById('cov-frac-min').textContent = formatCurrency(base * 0.02);
+      document.getElementById('cov-frac-max').textContent = formatCurrency(base * 0.35);
+      document.getElementById('cov-daily').textContent = formatCurrency(base * 0.002);
+      document.getElementById('cov-home-daily').textContent = formatCurrency(base * 0.001);
+      document.getElementById('cov-accident').textContent = formatCurrency(base * 1.5);
+      document.getElementById('cov-death').textContent = formatCurrency(base);
+      document.getElementById('cov-med-cap').textContent = formatCurrency(base);
+    }
+
+    function toggleScenario(id) {
+      state.openScenarios[id] = !state.openScenarios[id];
+      updateScenarioAccordionUI();
+    }
+
+    function updateScenarioAccordionUI() {
+      [1, 2, 3, 4].forEach(i => {
+        const isOpen = state.openScenarios[i];
+        const tab = document.getElementById(`tab-sc-${i}`);
+        const body = document.getElementById(`body-sc-${i}`);
+        const icon = document.getElementById(`icon-sc-${i}`);
+        const sub = tab ? tab.querySelector('span:first-child') : null;
+        if (!tab || !body || !icon) return;
+
+        if (isOpen) {
+          body.classList.remove('hidden');
+          tab.className = 'w-full min-h-[64px] p-4 sm:p-5 text-left font-extrabold bg-[#0068B7] text-white flex items-center justify-between gap-3 transition active:scale-[0.99]';
+          if (sub) sub.className = 'block text-xs opacity-90';
+          icon.className = 'font-num text-2xl font-extrabold text-white shrink-0';
+          icon.textContent = '−';
+        } else {
+          body.classList.add('hidden');
+          tab.className = 'w-full min-h-[64px] p-4 sm:p-5 text-left font-extrabold bg-white text-[#0F172A] hover:bg-slate-50 flex items-center justify-between gap-3 transition active:scale-[0.99]';
+          if (sub) sub.className = 'block text-xs text-slate-600';
+          icon.className = 'font-num text-2xl font-extrabold text-[#0068B7] shrink-0';
+          icon.textContent = '+';
+        }
+      });
+    }
+
+    function renderScenario() {
+      const base = state.amountWan * 10000;
+      document.getElementById('sim-amt-badge').textContent = `${state.amountWan} 萬元`;
+
+      // 情境 A 內容
+      const frac1 = base * 0.25;
+      const care1 = frac1 * 0.1;
+      const hosp1 = base * 0.002 * 5;
+      const home1 = base * 0.001 * 35;
+      const total1 = frac1 + care1 + hosp1 + home1;
+      const body1 = document.getElementById('body-sc-1');
+      if (body1) {
+        body1.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#004E8C] text-xs font-extrabold mb-1.5">情境 A · 官方 DM 經典範例</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">雨後騎樓濕滑跌倒，手腕「橈骨及尺骨」開放性骨折</h3>
+              <p class="text-base text-slate-700 mt-1">實際住院 <strong>5 天</strong>，出院後在家休養復健 35 天（完全骨折別表日數為 40 天）。</p>
+            </div>
+            <div class="rounded-2xl bg-[#78B833] text-white px-5 py-3.5 text-center shrink-0">
+              <div class="text-xs font-extrabold opacity-95">SUPA 合計理賠金額</div>
+              <div class="font-num text-2xl sm:text-3xl font-extrabold">NT$ ${formatCurrency(total1)} 元</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">① 意外骨折保險金</div>
+                <div class="text-xs text-slate-600">保額 × 25%（橈骨及尺骨）× 100%</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(frac1)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">② 意外骨折關懷金</div>
+                <div class="text-xs text-slate-600">骨折保險金 × 10% 休養金</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(care1)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">③ 意外住院日額（5 天）</div>
+                <div class="text-xs text-slate-600">保額 × 0.2% × 5 天</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(hosp1)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-lime-50 border-2 border-[#78B833] p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#3F6212]">④ 骨折未住院休養津貼（35 天）</div>
+                <div class="text-xs text-slate-700">保額 × 0.2% × 1/2 × 35 天</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#3F6212]">${formatCurrency(home1)} 元</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 情境 B 內容
+      const frac2 = base * 0.30 * 0.75;
+      const care2 = frac2 * 0.1;
+      const hosp2 = base * 0.002 * 10;
+      const home2 = base * 0.001 * 40;
+      const total2 = frac2 + care2 + hosp2 + home2;
+      const body2 = document.getElementById('body-sc-2');
+      if (body2) {
+        body2.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-1.5">情境 B · 居家浴室滑倒</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">浴室地板濕滑跌倒，大腿「股骨」閉鎖性骨折並開刀</h3>
+              <p class="text-base text-slate-700 mt-1">施行見血復位術並住院 <strong>10 天</strong>，出院返家休養 40 天（完全骨折別表日數為 50 天）。</p>
+            </div>
+            <div class="rounded-2xl bg-[#78B833] text-white px-5 py-3.5 text-center shrink-0">
+              <div class="text-xs font-extrabold opacity-95">SUPA 合計理賠金額</div>
+              <div class="font-num text-2xl sm:text-3xl font-extrabold">NT$ ${formatCurrency(total2)} 元</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">① 意外骨折保險金</div>
+                <div class="text-xs text-slate-600">保額 × 30%（股骨）× 75%（見血復位術）</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(frac2)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">② 意外骨折關懷金</div>
+                <div class="text-xs text-slate-600">骨折保險金 × 10% 休養金</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(care2)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">③ 意外住院日額（10 天）</div>
+                <div class="text-xs text-slate-600">保額 × 0.2% × 10 天</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(hosp2)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-lime-50 border-2 border-[#78B833] p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#3F6212]">④ 骨折未住院休養津貼（40 天）</div>
+                <div class="text-xs text-slate-700">保額 × 0.2% × 1/2 × 40 天</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#3F6212]">${formatCurrency(home2)} 元</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 情境 C 內容：客廳絆倒髖關節（大腿骨頸）骨折開刀案例 ＋ 骨裂/未開刀比較
+      const frac3 = base * 0.35 * 0.75;
+      const care3 = frac3 * 0.1;
+      const hosp3 = base * 0.002 * 10;
+      const home3 = base * 0.001 * 50; // 大腿骨頸別表 60 天 - 住院 10 天 = 50 天
+      const total3 = frac3 + care3 + hosp3 + home3;
+
+      const hip_crack_home = base * 0.001 * 15; // 骨骼龜裂：60 天 × 1/4 = 15 天
+      const hip_closed_noknife = base * 0.35 * 0.25;
+      const hip_closed_care = hip_closed_noknife * 0.1;
+
+      const body3 = document.getElementById('body-sc-3');
+      if (body3) {
+        body3.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-1.5">情境 C · 長輩高風險跌倒案例</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">客廳門檻絆倒，髖關節「大腿骨頸」閉鎖性骨折並開刀</h3>
+              <p class="text-base text-slate-700 mt-1">施行見血復位術並住院 <strong>10 天</strong>，出院返家休養 50 天（完全骨折別表日數為 60 天）。</p>
+            </div>
+            <div class="rounded-2xl bg-[#78B833] text-white px-5 py-3.5 text-center shrink-0">
+              <div class="text-xs font-extrabold opacity-95">SUPA 合計理賠金額</div>
+              <div class="font-num text-2xl sm:text-3xl font-extrabold">NT$ ${formatCurrency(total3)} 元</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">① 意外骨折保險金</div>
+                <div class="text-xs text-slate-600">保額 × 35%（大腿骨頸）× 75%（見血復位術）</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(frac3)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">② 意外骨折關懷金</div>
+                <div class="text-xs text-slate-600">骨折保險金 × 10% 休養金</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(care3)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">③ 意外住院日額（10 天）</div>
+                <div class="text-xs text-slate-600">保額 × 0.2% × 10 天</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0068B7]">${formatCurrency(hosp3)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-lime-50 border-2 border-[#78B833] p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#3F6212]">④ 骨折未住院休養津貼（50 天）</div>
+                <div class="text-xs text-slate-700">保額 × 0.2% × 1/2 × 50 天</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#3F6212]">${formatCurrency(home3)} 元</div>
+            </div>
+          </div>
+          <div class="mt-4 rounded-2xl bg-amber-50/90 border border-[#F0B323] p-4 text-sm text-slate-800 space-y-1">
+            <div class="font-extrabold text-amber-900">💡 如果是「骨裂」或「沒開刀」，理賠差多少？</div>
+            <div>• <strong>單純骨裂（骨骼龜裂、未分裂且未住院）</strong>：無骨折保險金，但依住院日額別表 60 天 × 1/4（15 天）仍可領未住院休養津貼 <strong class="font-num">${formatCurrency(hip_crack_home)} 元</strong>。</div>
+            <div>• <strong>閉鎖性骨折但未開刀（有分裂成兩塊以上）</strong>：骨折保險金改按 25% 給付（<strong class="font-num">${formatCurrency(hip_closed_noknife)} 元</strong>）＋ 關懷金 <strong class="font-num">${formatCurrency(hip_closed_care)} 元</strong>，另加上實際住院及未住院日額。</div>
+          </div>
+        `;
+      }
+
+      // 情境 D 內容：大眾運輸／行人／天然災害
+      const baseDeath = base;
+      const extraDeath = base * 0.5;
+      const totalDeath = base * 1.5;
+      const dis1Total = base * 1.5 + base * 0.05;
+
+      const body4 = document.getElementById('body-sc-4');
+      if (body4) {
+        body4.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#004E8C] text-xs font-extrabold mb-1.5">情境 D · 大眾運輸／行人／天然災害</span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">搭捷運公車、走路過馬路遭碰撞，或遇颱風地震災害</h3>
+              <p class="text-base text-slate-700 mt-1">除了一般意外 1 倍保障外，特定外出與天災事故額外再加碼 <strong>50%</strong>（保障至 100 歲）。</p>
+            </div>
+            <div class="rounded-2xl bg-[#0068B7] text-white px-5 py-3.5 text-center shrink-0">
+              <div class="text-xs font-extrabold opacity-95">特定意外最高給付（1.5 倍）</div>
+              <div class="font-num text-2xl sm:text-3xl font-extrabold">NT$ ${formatCurrency(totalDeath)} 元</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">① 一般意外身故／1 級失能</div>
+                <div class="text-xs text-slate-600">基礎保障 100% 保額</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#0F172A]">${formatCurrency(baseDeath)} 元</div>
+            </div>
+            <div class="rounded-2xl bg-[#F0B323]/20 border-2 border-[#F0B323] p-4 flex items-center justify-between">
+              <div>
+                <div class="font-extrabold text-[#0F172A]">② 特定事故加碼給付（+50%）</div>
+                <div class="text-xs text-slate-700">大眾運輸／行人交通／天然災害</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-amber-900">+ ${formatCurrency(extraDeath)} 元</div>
+            </div>
+            <div class="md:col-span-2 rounded-2xl bg-lime-50 border-2 border-[#78B833] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-[#3F6212]">③ 若致成第 1 級失能（含 5% 心理關懷金 ＋ 豁免保費）</div>
+                <div class="text-xs text-slate-700">1.5 倍失能金 ＋ 5% 心理關懷金，繳費期間內後續未到期保費全免！</div>
+              </div>
+              <div class="font-num text-xl font-extrabold text-[#3F6212] shrink-0">合計 ${formatCurrency(dis1Total)} 元</div>
+            </div>
+          </div>
+        `;
+      }
+
+      updateScenarioAccordionUI();
+    }
+
+    window.onload = function () {
+      updateCalculatorUI();
+      renderScenario();
+      const lockEl = document.getElementById('lock-screen');
+      const passInput = document.getElementById('passcode-input');
+      if (lockEl && lockEl.style.display !== 'none' && passInput) {
+        passInput.focus();
+      }
+    };
+  </script>
+</body>
+</html>
